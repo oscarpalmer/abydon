@@ -21,7 +21,7 @@ function Fragments(
 	items: ReactiveArray<unknown>,
 	identify: (item: unknown) => unknown,
 	fragment: (item: unknown) => Fragment,
-) {
+): void {
 	this[SYMBOL] = {
 		fragment,
 		identify,

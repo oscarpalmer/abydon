@@ -6,11 +6,11 @@ export const ARRAY_COMPARISON_DISSIMILAR = 'dissimilar';
 
 export const ARRAY_COMPARISON_REMOVED = 'removed';
 
-export const ATTRIBUTE_CLASS_PREFIX_LENGTH = 'class.'.length;
+export const ATTRIBUTE_CLASS_PREFIX_LENGTH: number = 'class.'.length;
 
 export const ATTRIBUTE_NAME_DELIMITER = '.';
 
-export const CHANGE_INPUTS = new Set(['checkbox', 'radio']);
+export const CHANGE_INPUTS: Set<string> = new Set(['checkbox', 'radio']);
 
 export const EVENT_CHANGE = 'change';
 
@@ -31,33 +31,36 @@ export const EVENT_ON_VALUE = 'on';
 
 export const EVENT_OPTIONS_DELIMITER = ':';
 
-export const EXPRESSION_ABYDON_ATTRIBUTE_FULL = /(@?[\w-.]+(?::[a-z:]+)?)="<!--abydon.(\d+)-->"/g;
+export const EXPRESSION_ABYDON_ATTRIBUTE_FULL: RegExp =
+	/(@?[\w-.]+(?::[a-z:]+)?)="<!--abydon.(\d+)-->"/g;
 
-export const EXPRESSION_ABYDON_ATTRIBUTE_PREFIX = /^abydon-/;
+export const EXPRESSION_ABYDON_ATTRIBUTE_PREFIX: RegExp = /^abydon-/;
 
-export const EXPRESSION_ABYDON_CONTENT = /^abydon\.(\d+)$/;
+export const EXPRESSION_ABYDON_CONTENT: RegExp = /^abydon\.(\d+)$/;
 
-export const EXPRESSION_ATTRIBUTE_CLASS = /^class\./;
+export const EXPRESSION_ATTRIBUTE_CLASS: RegExp = /^class\./;
 
-export const EXPRESSION_ATTRIBUTE_STYLE_FULL = /^style\.([\w-]+)(?:\.([\w-]+))?$/;
+export const EXPRESSION_ATTRIBUTE_STYLE_FULL: RegExp = /^style\.([\w-]+)(?:\.([\w-]+))?$/;
 
-export const EXPRESSION_ATTRIBUTE_STYLE_PREFIX = /^style\./;
+export const EXPRESSION_ATTRIBUTE_STYLE_PREFIX: RegExp = /^style\./;
 
-export const EXPRESSION_ATTRIBUTE_STYLE_VARIABLE = /^style\.--/;
+export const EXPRESSION_ATTRIBUTE_STYLE_VARIABLE: RegExp = /^style\.--/;
 
-export const EXPRESSION_EVENT_ATTRIBUTE = /^@([\w-]+)(?::([a-z:]+))?="$/i;
+export const EXPRESSION_EVENT_ATTRIBUTE: RegExp = /^@([\w-]+)(?::([a-z:]+))?="$/i;
 
-export const EXPRESSION_EVENT_NAME = /^@?([\w-]+)(?::([a-z:]+))?$/i;
+export const EXPRESSION_EVENT_NAME: RegExp = /^@?([\w-]+)(?::([a-z:]+))?$/i;
 
-export const EXPRESSION_EVENT_OPTIONS_ACTIVE = /^a(?:ctive)$/i;
+export const EXPRESSION_EVENT_OPTIONS_ACTIVE: RegExp = /^a(?:ctive)$/i;
 
-export const EXPRESSION_EVENT_OPTIONS_CAPTURE = /^c(?:apture)$/i;
+export const EXPRESSION_EVENT_OPTIONS_CAPTURE: RegExp = /^c(?:apture)$/i;
 
-export const EXPRESSION_EVENT_OPTIONS_ONCE = /^o(?:nce)$/i;
+export const EXPRESSION_EVENT_OPTIONS_ONCE: RegExp = /^o(?:nce)$/i;
 
-export const EXPRESSION_EVENT_PREFIX = /^@/;
+export const EXPRESSION_EVENT_PREFIX: RegExp = /^@/;
 
-export const EXPRESSION_TEXTAREA_VALUE = /(?:<|&lt;)!--abydon\.(\d+)--(?:>|&gt;)/;
+export const EXPRESSION_TEXTAREA_VALUE: RegExp = /(?:<|&lt;)!--abydon\.(\d+)--(?:>|&gt;)/;
+
+export const EXPRESSION_WHITESPACE: RegExp = /\s+/g;
 
 export const MESSAGE_FRAGMENT_VALUE =
 	'Fragment template must be a string or a template strings array';
@@ -83,12 +86,10 @@ export const PROPERTY_IDENTIFIER = 'identifier';
 
 export const PROPERTY_VALUE = 'value';
 
-export const SYMBOL = Symbol('abydon');
+export const SYMBOL: symbol = Symbol('abydon');
 
 export const TEMPLATE_ITEM = '<>';
 
 export const VALUE_TRUE = 'true';
-
-export const WHITESPACE = /\s+/g;
 
 // #endregion

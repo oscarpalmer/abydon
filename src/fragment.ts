@@ -10,7 +10,7 @@ import {parse} from './parse';
 
 // #region Instances
 
-function Fragment(this: any, strings: TemplateStringsArray, expressions: unknown[]) {
+function Fragment(this: any, strings: TemplateStringsArray, expressions: unknown[]): void {
 	this[SYMBOL] = {
 		expressions,
 		strings,

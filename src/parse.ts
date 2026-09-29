@@ -2,7 +2,7 @@ import {getString} from '@oscarpalmer/atoms/string';
 import {
 	EXPRESSION_ABYDON_ATTRIBUTE_FULL,
 	EXPRESSION_EVENT_ATTRIBUTE,
-	WHITESPACE,
+	EXPRESSION_WHITESPACE,
 } from './constants';
 import type {FragmentState} from './models';
 
@@ -10,7 +10,7 @@ import type {FragmentState} from './models';
 
 function handleExpression(data: FragmentState, prefix: string, expression: unknown): string {
 	if (Array.isArray(expression)) {
-		if (EXPRESSION_EVENT_ATTRIBUTE.test(prefix.split(WHITESPACE).at(-1)!)) {
+		if (EXPRESSION_EVENT_ATTRIBUTE.test(prefix.split(EXPRESSION_WHITESPACE).at(-1)!)) {
 			return transformExpression(prefix, data.values.push(expression) - 1);
 		}
 
