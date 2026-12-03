@@ -90,7 +90,7 @@ function mapValue(data: FragmentState, comment: Comment, value: unknown): void {
 }
 
 function replaceComment(data: FragmentState, comment: Comment, value: unknown): void {
-	const item = data.items.find(item => item.nodes?.includes(comment));
+	const item = data.lookup.get(comment);
 	const nodes = createNodes(value);
 
 	if (item != null) {

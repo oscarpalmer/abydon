@@ -32,7 +32,7 @@ export const EVENT_ON_VALUE = 'on';
 export const EVENT_OPTIONS_DELIMITER = ':';
 
 export const EXPRESSION_ABYDON_ATTRIBUTE_FULL: RegExp =
-	/(@?[\w-.]+(?::[a-z:]+)?)="<!--abydon.(\d+)-->"/g;
+	/(?<![\w.:@-])(@?[\w.-]+(?::[a-z:]+)?)="<!--abydon\.(\d+)-->"/g;
 
 export const EXPRESSION_ABYDON_ATTRIBUTE_PREFIX: RegExp = /^abydon-/;
 
@@ -50,11 +50,11 @@ export const EXPRESSION_EVENT_ATTRIBUTE: RegExp = /^@([\w-]+)(?::([a-z:]+))?="$/
 
 export const EXPRESSION_EVENT_NAME: RegExp = /^@?([\w-]+)(?::([a-z:]+))?$/i;
 
-export const EXPRESSION_EVENT_OPTIONS_ACTIVE: RegExp = /^a(?:ctive)$/i;
+export const EXPRESSION_EVENT_OPTIONS_ACTIVE: RegExp = /^a(?:ctive)?$/i;
 
-export const EXPRESSION_EVENT_OPTIONS_CAPTURE: RegExp = /^c(?:apture)$/i;
+export const EXPRESSION_EVENT_OPTIONS_CAPTURE: RegExp = /^c(?:apture)?$/i;
 
-export const EXPRESSION_EVENT_OPTIONS_ONCE: RegExp = /^o(?:nce)$/i;
+export const EXPRESSION_EVENT_OPTIONS_ONCE: RegExp = /^o(?:nce)?$/i;
 
 export const EXPRESSION_EVENT_PREFIX: RegExp = /^@/;
 
@@ -86,7 +86,7 @@ export const PROPERTY_IDENTIFIER = 'identifier';
 
 export const PROPERTY_VALUE = 'value';
 
-export const SYMBOL: symbol = Symbol('abydon');
+export const SYMBOL: unique symbol = Symbol('abydon');
 
 export const TEMPLATE_ITEM = '<>';
 

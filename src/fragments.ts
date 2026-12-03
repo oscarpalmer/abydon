@@ -17,7 +17,7 @@ import type {Fragment, Fragments, FragmentsState, InternalFragments} from './mod
 // #region Instances
 
 function Fragments(
-	this: any,
+	this: InternalFragments,
 	items: ReactiveArray<unknown>,
 	identify: (item: unknown) => unknown,
 	fragment: (item: unknown) => Fragment,
@@ -158,7 +158,7 @@ function removeFragments(this: InternalFragments): void {
 function updateFragments(state: FragmentsState, active?: Set<string>): void {
 	const next: Record<string, Fragment> = {};
 
-	const previous = {...state.instances};
+	const previous = state.instances;
 	const keys = Object.keys(previous);
 	const {length} = keys;
 

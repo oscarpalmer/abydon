@@ -23,7 +23,9 @@ export function compareArrays(
 	const from = firstIsLarger ? first : second;
 	const to = firstIsLarger ? second : first;
 
-	if (!from.filter(key => to.includes(key)).every((key, index) => to[index] === key)) {
+	const toSet = new Set(to);
+
+	if (!from.filter(key => toSet.has(key)).every((key, index) => to[index] === key)) {
 		return ARRAY_COMPARISON_DISSIMILAR;
 	}
 
@@ -55,7 +57,7 @@ function isNamed(value: unknown, name: string): boolean {
 		typeof value === 'object' &&
 		value !== null &&
 		SYMBOL in value &&
-		(value[SYMBOL] as PlainObject).name === name
+		((value as PlainObject)[SYMBOL] as PlainObject).name === name
 	);
 }
 

@@ -1,6 +1,6 @@
 /// <reference types="vite-plus/test" />
 import {defineConfig} from 'vite-plus';
-import rules from './node_modules/@oscarpalmer/atoms/plugin/rules.js';
+import rules from '@oscarpalmer/atoms/eslint/rules';
 
 export default defineConfig({
 	base: './',
@@ -11,7 +11,7 @@ export default defineConfig({
 		useTabs: true,
 	},
 	lint: {
-		jsPlugins: ['./node_modules/@oscarpalmer/atoms/plugin/index.js'],
+		jsPlugins: ['@oscarpalmer/atoms/eslint'],
 		rules: {
 			...rules,
 		},
@@ -19,9 +19,6 @@ export default defineConfig({
 	logLevel: 'silent',
 	pack: {
 		deps: {
-			// tsdown <0.23 compatibility: resolve external dependency subpaths.
-			// Remove to preserve subpath imports as written (the new default).
-			// https://tsdown.dev/options/dependencies#deps-resolvedepsubpath
 			resolveDepSubpath: true,
 		},
 		clean: false,

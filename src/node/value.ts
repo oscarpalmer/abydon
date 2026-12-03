@@ -127,10 +127,9 @@ function handleArray(
 	items: BaseItems,
 	nodes: ChildNode[],
 ): Partial<FragmentItem> {
-	const next = items.templates.map(
-		template =>
-			items.fragments.find(fragment => fragment.identifier === template.identifier) ?? template,
-	);
+	const existing = new Map(items.fragments.map(fragment => [fragment.identifier, fragment]));
+
+	const next = items.templates.map(template => existing.get(template.identifier) ?? template);
 
 	const comparison = compareArrays(identifiers.previous.array, identifiers.next.array);
 
@@ -226,7 +225,7 @@ export function setReactiveValue(
 	comment: Comment,
 	reactive: Reactive<unknown>,
 ): void {
-	let item = data.items.find(item => item.nodes?.includes(comment));
+	let item = data.lookup.get(comment);
 
 	item ??= {};
 

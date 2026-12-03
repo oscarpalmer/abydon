@@ -69,14 +69,10 @@ export function mapAttributes(
 
 		const actualValue = getValue(data, value);
 
-		switch (true) {
-			case EXPRESSION_EVENT_PREFIX.test(actualName):
-				mapEvent(element, actualName, actualValue);
-				break;
-
-			default:
-				mapAttributeValue(data, element, actualName, actualValue);
-				break;
+		if (EXPRESSION_EVENT_PREFIX.test(actualName)) {
+			mapEvent(element, actualName, actualValue);
+		} else {
+			mapAttributeValue(data, element, actualName, actualValue);
 		}
 	}
 }

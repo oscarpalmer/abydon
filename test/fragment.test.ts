@@ -1,5 +1,9 @@
-import {expect, test} from 'vite-plus/test';
+import {beforeEach, expect, test} from 'vite-plus/test';
 import * as Abydon from '../src/index';
+
+beforeEach(() => {
+	document.body.innerHTML = '';
+});
 
 test('array: complex', () => {
 	const array = Abydon.array([1, 2, 3]);
@@ -109,8 +113,8 @@ test('basic', () => {
 	expect(document.body.innerHTML).toBe(`<div>
 	<!-- this is an ignored comment -->
 	<p>Hello, world!</p>
-	<p><!--abydon.0--></p>
 	<p><!--abydon.1--></p>
+	<p><!--abydon.2--></p>
 	<p>123truetest</p>
 	<p>123truetest</p>
 </div>`);

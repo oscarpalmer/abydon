@@ -1,5 +1,9 @@
-import {expect, test} from 'vite-plus/test';
+import {beforeEach, expect, test} from 'vite-plus/test';
 import * as Abydon from '../src/index';
+
+beforeEach(() => {
+	document.body.innerHTML = '';
+});
 
 test('basic', () =>
 	new Promise<void>(done => {

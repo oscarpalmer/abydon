@@ -8,7 +8,12 @@ import type {FragmentState} from './models';
 
 // #region Functions
 
-function handleExpression(data: FragmentState, prefix: string, expression: unknown): string {
+function handleExpression(
+	data: FragmentState,
+	prefix: string,
+	expression: unknown,
+	inText: boolean,
+): string {
 	if (Array.isArray(expression)) {
 		if (EXPRESSION_EVENT_ATTRIBUTE.test(prefix.split(EXPRESSION_WHITESPACE).at(-1)!)) {
 			return transformExpression(prefix, data.values.push(expression) - 1);
@@ -19,7 +24,7 @@ function handleExpression(data: FragmentState, prefix: string, expression: unkno
 		let expressions = '';
 
 		for (let index = 0; index < length; index += 1) {
-			expressions += handleExpression(data, '', expression[index]);
+			expressions += handleExpression(data, '', expression[index], inText);
 		}
 
 		return `${prefix}${expressions}`;
@@ -31,7 +36,13 @@ function handleExpression(data: FragmentState, prefix: string, expression: unkno
 
 	const asString = getString(expression);
 
-	return asString.trim().length === 0 ? prefix : `${prefix}${asString}`;
+	if (asString.trim().length === 0) {
+		return prefix;
+	}
+
+	return inText
+		? transformExpression(prefix, data.values.push(asString) - 1)
+		: `${prefix}${asString}`;
 }
 
 export function parse(data: FragmentState): string {
@@ -43,8 +54,19 @@ export function parse(data: FragmentState): string {
 
 	data.template = '';
 
+	let inText = true;
+
 	for (let index = 0; index < length; index += 1) {
-		data.template += handleExpression(data, data.strings[index], data.expressions[index]);
+		const prefix = data.strings[index];
+
+		const open = prefix.lastIndexOf('<');
+		const close = prefix.lastIndexOf('>');
+
+		if (open !== close) {
+			inText = close > open;
+		}
+
+		data.template += handleExpression(data, prefix, data.expressions[index], inText);
 	}
 
 	data.template = data.template.replaceAll(EXPRESSION_ABYDON_ATTRIBUTE_FULL, transformAttribute);

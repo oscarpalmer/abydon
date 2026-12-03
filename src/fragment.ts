@@ -10,13 +10,18 @@ import {parse} from './parse';
 
 // #region Instances
 
-function Fragment(this: any, strings: TemplateStringsArray, expressions: unknown[]): void {
+function Fragment(
+	this: InternalFragment,
+	strings: TemplateStringsArray,
+	expressions: unknown[],
+): void {
 	this[SYMBOL] = {
 		expressions,
 		strings,
 		cache: true,
 		identifier: undefined,
 		items: [],
+		lookup: new WeakMap(),
 		mora: {
 			subscriptions: new Set(),
 			values: new Set(),
@@ -132,9 +137,13 @@ function getFragmentNodes(this: InternalFragment): ChildNode[] {
 		state.items.splice(
 			0,
 			state.items.length,
-			...templated.map(node => ({
-				nodes: [node as ChildNode],
-			})),
+			...templated.map(node => {
+				const item = {nodes: [node as ChildNode]};
+
+				state.lookup.set(node as ChildNode, item);
+
+				return item;
+			}),
 		);
 
 		mapNodes(

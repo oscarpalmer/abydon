@@ -103,6 +103,7 @@ export type FragmentState = {
 	expressions: unknown[];
 	identifier: unknown;
 	items: FragmentItem[];
+	lookup: WeakMap<ChildNode, FragmentItem>;
 	mora: MoraData;
 	name: string;
 	strings: TemplateStringsArray | string[];
